@@ -1,0 +1,8 @@
+{
+  "name": "chakri-khobor-bd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "বাংলাদেশের সব চাকরির সার্কুলার — অফিসিয়াল সোর্স থেকে অটোমেটিক আপডেট (Vercel)",
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "npx vercel dev", "check": "node --check api/jobs.js && node --check api/detail.js && node --check api/visit.js && node --check api/cron.js && node --check lib/sources.js && node --check lib/parse.js && node --check app.js" }
+}

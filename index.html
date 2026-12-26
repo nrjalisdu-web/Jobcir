@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>চাকরির খবর BD — বাংলাদেশের সব সরকারি, ব্যাংক ও বিশ্ববিদ্যালয় চাকরির সার্কুলার</title>
+<meta name="description" content="বাংলাদেশের সরকারি, ব্যাংক, পাবলিক ও জাতীয় বিশ্ববিদ্যালয়সহ সব চাকরির সার্কুলার অফিসিয়াল ওয়েবসাইট থেকে অটোমেটিক আপডেট। লাইভ চলমান সার্কুলার, শেষ তারিখের কাউন্টডাউন ও সিলেবাস।">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b6e4f'/%3E%3Ccircle cx='50' cy='50' r='26' fill='%23f42a41'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="চাকরির খবর BD হোম">
+    <span class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></span>
+    <span class="brand-text">চাকরির খবর <b>BD</b><small>সব সার্কুলার এক জায়গায়</small></span>
+  </a>
+  <nav class="topnav" aria-label="প্রধান মেনু">
+    <a href="#live">লাইভ সার্কুলার</a>
+    <a href="#sections">কোন কোনটা চলছে</a>
+    <a href="#all-jobs">সব চাকরি</a>
+    <a href="#syllabus">সিলেবাস</a>
+    <a href="#portals">অফিসিয়াল পোর্টাল</a>
+  </nav>
+  <button id="themeBtn" class="icon-btn" type="button" aria-label="ডার্ক / লাইট মোড বদলান">🌙</button>
+</header>
+
+<section class="hero" id="live">
+  <div class="hero-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">সরকারি • ব্যাংক • বিশ্ববিদ্যালয় • শিক্ষা • বেসরকারি</p>
+    <h1>বাংলাদেশের সব চাকরির সার্কুলার,<br><span class="grad">অফিসিয়াল সোর্স থেকে অটোমেটিক আপডেট</span></h1>
+    <p class="hero-sub">সার্কুলার প্রকাশ হলেই অফিসিয়াল ওয়েবসাইট থেকে এখানে চলে আসবে — কেউ হাতে আপডেট করে না, সিস্টেম নিজেই প্রতি ঘণ্টায় খুঁজে আনে।</p>
+
+    <div class="live-panel glass" role="status" aria-live="polite">
+      <div class="live-main">
+        <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span>LIVE</span>
+        <div>
+          <p class="live-label">এখন লাইভ চলমান সার্কুলার</p>
+          <p class="live-count"><span id="liveCount">০</span><small>টি</small></p>
+          <p class="live-note">শেষ তারিখ যাচাই করে নিশ্চিত হওয়া গেছে এমনগুলোই এখানে গোনা হয়</p>
+        </div>
+      </div>
+      <div class="live-stats">
+        <div class="stat"><span class="stat-num" id="statTotal">০</span><span class="stat-label">মোট পাওয়া সার্কুলার/নোটিশ</span></div>
+        <div class="stat warn"><span class="stat-num" id="statWeek">০</span><span class="stat-label">আগামী ৭ দিনে শেষ হচ্ছে</span></div>
+        <div class="stat"><span class="stat-num" id="statUnknown">০</span><span class="stat-label">তারিখ যাচাই বাকি</span></div>
+        <div class="stat"><span class="stat-num" id="statBank">০</span><span class="stat-label">ব্যাংকের সার্কুলার</span></div>
+        <div class="stat"><span class="stat-num" id="statGov">০</span><span class="stat-label">সরকারি সার্কুলার</span></div>
+      </div>
+      <p class="updated-line">সর্বশেষ আপডেট: <span id="updatedAt">লোড হচ্ছে…</span> <button id="refreshBtn" class="mini-btn" type="button">↻ এখনই রিফ্রেশ</button></p>
+    </div>
+
+    <div class="searchbar glass">
+      <label class="sr-only" for="searchInput">চাকরি খুঁজুন</label>
+      <input id="searchInput" type="search" placeholder="খুঁজুন: ব্যাংক, বিসিএস, শিক্ষক, বিশ্ববিদ্যালয়, officer…" autocomplete="off">
+      <select id="sortSelect" aria-label="সাজানোর ধরন">
+        <option value="deadline">শেষ তারিখ অনুযায়ী</option>
+        <option value="new">নতুন আগে</option>
+        <option value="org">প্রতিষ্ঠান অনুযায়ী</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="onlyLive"> <span>শুধু চলমান</span></label>
+      <label class="toggle"><input type="checkbox" id="onlySaved"> <span>★ সংরক্ষিত</span></label>
+    </div>
+    <div class="chips" id="categoryChips" role="group" aria-label="ক্যাটাগরি ফিল্টার"></div>
+  </div>
+</section>
+
+<main>
+  <div id="demoBanner" class="demo-banner" hidden>
+    ⚠️ <b>প্রিভিউ মোড:</b> এখনো Vercel-এ ডিপ্লয় হয়নি বলে লাইভ ডেটা আসছে না। নিচে অফিসিয়াল পোর্টালের শর্টকাট দেখানো হচ্ছে — এগুলো কোনো ভুয়া সার্কুলার নয়। ডিপ্লয় করলেই আসল সার্কুলার অটোমেটিক আসবে। (SETUP-GUIDE-BANGLA.md দেখুন)
+  </div>
+  <div id="errorBanner" class="error-banner" hidden>
+    <span>সার্ভার থেকে ডেটা আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</span>
+    <button id="retryBtn" class="mini-btn" type="button">আবার চেষ্টা করুন</button>
+  </div>
+
+  <section id="sections" class="section">
+    <h2 class="section-title">🔴 কোন কোনটা চলছে</h2>
+    <div class="tabs" id="sectionTabs" role="tablist" aria-label="চলমান সার্কুলারের ভাগ"></div>
+    <div id="sectionRow" class="card-row" aria-live="polite"></div>
+  </section>
+
+  <section id="all-jobs" class="section">
+    <h2 class="section-title">📋 সব সার্কুলার <span id="resultCount" class="result-count"></span></h2>
+    <div id="jobGrid" class="job-grid"></div>
+    <div id="emptyState" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">🔍</p>
+      <p><b>কিছু পাওয়া যায়নি।</b></p>
+      <p>খোঁজার শব্দ বদলে দেখুন, অথবা “শুধু চলমান” বন্ধ করে সব নোটিশ দেখুন। অনেক সার্কুলারের শেষ তারিখ পেজ থেকে পড়া যায় না — সেগুলো “তারিখ যাচাই বাকি” হিসেবে থাকে।</p>
+    </div>
+  </section>
+
+  <section id="syllabus" class="section">
+    <h2 class="section-title">📚 কোন সিলেবাসে পরীক্ষা হয়</h2>
+    <p class="section-sub">চাকরির ধরন অনুযায়ী সাধারণ সিলেবাস/প্যাটার্ন। প্রতিটি সার্কুলারের ভেতরেও মিলিয়ে সিলেবাস দেখানো হয়।</p>
+    <div id="syllabusGrid" class="syllabus-grid"></div>
+    <p class="disclaimer">⚠️ চূড়ান্ত সিলেবাস ও নম্বর বণ্টন সবসময় অফিসিয়াল সার্কুলার অনুযায়ী হবে। এখানকার তথ্য প্রস্তুতির ধারণার জন্য।</p>
+  </section>
+
+  <section id="portals" class="section">
+    <h2 class="section-title">🏛️ অফিসিয়াল পোর্টালসমূহ</h2>
+    <p class="section-sub">যে সোর্সগুলো থেকে অটোমেটিক তথ্য আনা হয়। কোনো সোর্সে আজ সার্কুলার না থাকলে সরাসরি অফিসিয়াল পেজে গিয়ে দেখতে পারবেন।</p>
+    <div id="sourceStrip" class="source-strip"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="visitor glass">
+    <span class="visitor-emoji" aria-hidden="true">👥</span>
+    <div>
+      <p class="visitor-count"><span id="visitorCount">—</span></p>
+      <p class="visitor-label" id="visitorLabel">মোট ভিজিটর</p>
+    </div>
+  </div>
+  <p class="credit">তৈরি করেছেন <b>জিএম নাইমুর রহমান</b></p>
+  <p class="foot-note">সব তথ্য অফিসিয়াল ওয়েবসাইট থেকে সংগৃহীত। আবেদন বা ফি দেওয়ার আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন। এই সাইট কোনো সরকারি ওয়েবসাইট নয়।</p>
+</footer>
+
+<div id="drawerOverlay" class="overlay" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <button id="drawerClose" class="icon-btn drawer-close" type="button" aria-label="বন্ধ করুন">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
