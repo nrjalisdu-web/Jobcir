@@ -23,7 +23,7 @@ function daysUntil(iso) {
   const a = new Date(todayDhaka() + "T00:00:00Z"), b = new Date(iso + "T00:00:00Z");
   return Math.round((b - a) / 86400000);
 }
-const isLive = (j) => j.deadline && daysUntil(j.deadline) >= 0;
+const isLive = (j) => !isExpired(j); // তারিখ না জানা থাকলেও চলমান ধরা হয়, মেয়াদ শেষ হলেই বাদ
 const isExpired = (j) => j.deadline && daysUntil(j.deadline) < 0;
 
 /* ---------- সিলেবাস ডেটা ---------- */
@@ -417,7 +417,7 @@ async function loadVisitor() {
     localStorage.setItem("ck-local-visits", String(local));
     sessionStorage.setItem("ck-local-counted", "1");
     el.textContent = bn(local);
-    label.textContent = "আপনার এই ব্রাউজার থেকে ভিজিট (গ্লোবাল কাউন্টার সেটআপ বাকি — গাইড দেখুন)";
+    label.textContent = "আপনার ভিজিট (এই ব্রাউজার থেকে)";
   }
 }
 

@@ -1,16 +1,23 @@
-// GET /api/jobs — সব অফিসিয়াল সোর্স থেকে লাইভ চাকরির সার্কুলার
-// Vercel CDN ক্যাশ (s-maxage=3600) থাকায় প্রতি ঘণ্টায় অটো-রিফ্রেশ হয়, ডাটাবেস লাগে না।
-const { SOURCES } = require("../lib/sources");
-const { fetchAllJobs } = require("../lib/parse");
+const { SOURCES, scrapeSource } = require("./_shared");
 
 module.exports = async (req, res) => {
-  try {
-    const { jobs, sources } = await fetchAllJobs(SOURCES);
-    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
-    res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.status(200).json({ jobs, sources, total: jobs.length, fetchedAt: new Date().toISOString() });
-  } catch (e) {
-    res.setHeader("Cache-Control", "no-store");
-    res.status(500).json({ jobs: [], sources: [], error: "সোর্স থেকে তথ্য আনা যায়নি", detail: String(e && e.message || e) });
-  }
+  const results = await Promise.allSettled(SOURCES.map((s) => scrapeSource(s)));
+  const jobs = []; const sources = []; const seen = new Set();
+  results.forEach((r, i) => {
+    const src = SOURCES[i];
+    if (r.status === "fulfilled") {
+      let count = 0;
+      for (const j of r.value.jobs) {
+        if (seen.has(j.applyUrl)) continue;
+        seen.add(j.applyUrl); jobs.push(j); count++;
+      }
+      sources.push({ name: src.name, url: src.url, ok: true, count });
+    } else {
+      sources.push({ name: src.name, url: src.url, ok: false, count: 0, error: String(r.reason && r.reason.message || r.reason) });
+    }
+  });
+  // deadline first (soonest), then the rest
+  jobs.sort((a, b) => (a.deadline || "9999-12-31").localeCompare(b.deadline || "9999-12-31"));
+  res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=3600");
+  res.status(200).json({ jobs, sources, fetchedAt: new Date().toISOString() });
 };
